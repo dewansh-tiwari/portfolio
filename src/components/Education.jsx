@@ -1,7 +1,6 @@
 import { Award, BookOpen, Calendar, GraduationCap, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import Reveal from './Reveal';
-import SectionHeading from './SectionHeading';
 
 const isPlaceholder = (value) =>
   !value || /\badd\b/i.test(value.trim());
@@ -17,19 +16,60 @@ export default function Education({ education = portfolioData.education }) {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="border-b border-slate-200/80 bg-slate-50 py-16 dark:border-[#293444]/80 dark:bg-[#0B0E17] sm:py-20"
+      className="relative overflow-hidden border-b border-slate-200/80 bg-slate-50 py-16 text-slate-900 transition-colors duration-200 dark:border-[#293444]/80 dark:bg-[#0B0E17] dark:text-[#F1F5F9] sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Background Picture (preserved from previous design, adapts to light & dark theme) */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <img
+          src="/images/education-bg.jpg"
+          alt=""
+          className="h-full w-full object-cover object-center opacity-20 dark:opacity-55"
+          loading="lazy"
+        />
+        {/* Light theme atmospheric veil */}
+        <div
+          className="absolute inset-0 dark:hidden"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(248, 250, 252, 0.90) 0%, rgba(248, 250, 252, 0.80) 50%, rgba(248, 250, 252, 0.94) 100%)',
+          }}
+        />
+        {/* Dark theme atmospheric veil */}
+        <div
+          className="absolute inset-0 hidden dark:block"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(11, 14, 23, 0.88) 0%, rgba(11, 14, 23, 0.72) 50%, rgba(11, 14, 23, 0.92) 100%)',
+          }}
+        />
+        {/* Subtle ambient accent glows */}
+        <div className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-[#FB923C]/12 blur-[110px] dark:bg-[#FB923C]/10" />
+        <div className="absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-[#D4A574]/12 blur-[120px] dark:bg-[#D4A574]/10" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <SectionHeading
-            eyebrow="Education"
-            title="Academic background."
-            description="Foundational schooling through undergraduate engineering in Computer Science & AIML."
-          />
+          <div className="mb-10 max-w-2xl sm:mb-12">
+            <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#F97316] dark:text-[#FB923C]">
+              Education
+            </p>
+            <h2
+              id="education-heading"
+              className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F1F5F9] sm:text-4xl"
+            >
+              Academic{' '}
+              <span className="bg-gradient-to-r from-[#FB923C] to-[#EA580C] bg-clip-text text-transparent">
+                background.
+              </span>
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF] sm:text-base">
+              Foundational schooling through undergraduate engineering in Computer Science &amp; AIML.
+            </p>
+          </div>
         </Reveal>
 
         {/* 3-Tier Academic Timeline */}
-        <div className="relative space-y-6 before:absolute before:bottom-6 before:left-5 before:top-6 before:w-px before:bg-gradient-to-b before:from-[#FB923C]/60 before:via-[#EA580C]/35 before:to-transparent sm:before:left-6">
+        <div className="relative space-y-6 before:absolute before:bottom-6 before:left-5 before:top-6 before:w-px before:bg-gradient-to-b before:from-[#FB923C]/60 before:via-[#EA580C]/40 before:to-transparent sm:before:left-6">
           {validEducation.map((edu, idx) => {
             const Icon = LEVEL_ICONS[idx % LEVEL_ICONS.length];
             const showGrade = edu.grade && !isPlaceholder(edu.grade);
@@ -45,16 +85,16 @@ export default function Education({ education = portfolioData.education }) {
               <Reveal key={edu.degree} delay={idx * 0.06}>
                 <div className="relative flex gap-4 sm:gap-7">
                   {/* Timeline Node */}
-                  <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FB923C]/40 bg-white text-[#F97316] shadow-subtle dark:bg-[#131B26] dark:text-[#FB923C] sm:h-12 sm:w-12">
+                  <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FB923C]/40 bg-white/95 text-[#F97316] shadow-[0_0_20px_-4px_rgba(251,146,60,0.3)] backdrop-blur-md dark:bg-[#131B26]/90 dark:text-[#FB923C] dark:shadow-[0_0_20px_-4px_rgba(251,146,60,0.35)] sm:h-12 sm:w-12">
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
 
-                  {/* Education Card */}
+                  {/* Glassmorphic Education Card */}
                   <div
-                    className={`relative flex-1 overflow-hidden rounded-2xl border p-5 shadow-subtle transition-all duration-300 sm:p-6 ${
+                    className={`relative flex-1 overflow-hidden rounded-2xl border p-5 backdrop-blur-md transition-all duration-300 sm:p-6 ${
                       hasBgImage
-                        ? 'border-slate-300/80 bg-[#0B0E17] text-[#F1F5F9] hover:border-[#FB923C]/50 dark:border-[#293444]'
-                        : 'border-slate-200 bg-white text-slate-900 hover:border-[#FB923C]/45 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9]'
+                        ? 'border-slate-300/80 bg-[#0B0E17] text-[#F1F5F9] shadow-[0_18px_45px_-20px_rgba(0,0,0,0.5)] hover:border-[#FB923C]/50 dark:border-[#293444]/90 dark:bg-[#131B26]/80 dark:shadow-[0_18px_45px_-20px_rgba(0,0,0,0.85)]'
+                        : 'border-slate-200 bg-white/85 text-slate-900 shadow-subtle hover:border-[#FB923C]/45 dark:border-[#293444]/90 dark:bg-[#131B26]/80 dark:text-[#F1F5F9] dark:shadow-[0_18px_45px_-20px_rgba(0,0,0,0.85)] dark:hover:bg-[#131B26]/90'
                     }`}
                   >
                     {hasBgImage && (
@@ -88,8 +128,8 @@ export default function Education({ education = portfolioData.education }) {
                             <span
                               className={`mb-2 inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
                                 hasBgImage
-                                  ? 'border-[#FB923C]/35 bg-[#FB923C]/15 text-[#FB923C]'
-                                  : 'border-[#FB923C]/30 bg-[#FB923C]/10 text-[#EA580C] dark:text-[#FB923C]'
+                                  ? 'border-[#FB923C]/30 bg-[#FB923C]/15 text-[#FB923C]'
+                                  : 'border-[#FB923C]/30 bg-[#FB923C]/10 text-[#EA580C] dark:border-[#FB923C]/25 dark:text-[#FB923C]'
                               }`}
                             >
                               {edu.level}
@@ -118,7 +158,7 @@ export default function Education({ education = portfolioData.education }) {
                                     href={edu.institutionUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`font-medium underline decoration-[#FB923C]/45 underline-offset-4 transition-colors hover:text-[#FB923C] ${
+                                    className={`font-medium underline decoration-[#FB923C]/40 underline-offset-4 transition-colors hover:text-[#FB923C] ${
                                       hasBgImage
                                         ? 'text-[#F1F5F9]/95'
                                         : 'text-slate-900 dark:text-[#F1F5F9]/90'
@@ -145,7 +185,7 @@ export default function Education({ education = portfolioData.education }) {
                                       : 'text-slate-500 dark:text-[#9CA3AF]'
                                   }`}
                                 >
-                                  <MapPin className="h-3.5 w-3.5 text-[#FB923C]" />
+                                  <MapPin className="h-3.5 w-3.5 text-[#FB923C]/85" />
                                   {edu.location}
                                 </span>
                               )}
@@ -159,7 +199,7 @@ export default function Education({ education = portfolioData.education }) {
                               <span
                                 className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs ${
                                   hasBgImage
-                                    ? 'border-white/20 bg-[#0B0E17]/75 text-[#F1F5F9]'
+                                    ? 'border-white/20 bg-[#0B0E17]/70 text-[#F1F5F9]'
                                     : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-[#293444] dark:bg-[#0B0E17]/70 dark:text-[#CBD5E1]'
                                 }`}
                               >
