@@ -34,49 +34,28 @@ export default function About() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Editorial Framed Portrait (zero overlays on photo) */}
           <Reveal className="lg:col-span-5">
-            <div className="relative mx-auto w-full max-w-[400px]">
-              {/* Soft ambient warm glow */}
+            <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[390px]">
+              {/* Subtle ambient halo behind portrait */}
               <div
+                className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#FB923C]/20 via-[#F97316]/15 to-[#EA580C]/20 blur-xl"
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-[34px] bg-gradient-to-tr from-[#FB923C]/20 via-[#F97316]/10 to-[#EA580C]/20 blur-2xl"
               />
 
-              {/* Subtle offset geometric back-plate */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-3 -left-3 h-full w-full rounded-[28px] border border-[#C2410C]/25 bg-gradient-to-br from-[#FDE6D2]/60 to-[#FAD4B4]/40 dark:border-[#FB923C]/25 dark:from-[#231B16]/70 dark:to-[#181310]/50"
-              />
-
-              {/* Clean outer mat frame */}
-              <div className="relative rounded-[26px] border border-[#E7DCD1] bg-white p-3 shadow-[0_24px_60px_-24px_rgba(31,22,18,0.28)] dark:border-[#3A2E26] dark:bg-[#16110E] dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)]">
-                <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-[18px] bg-[#EFE5DA] dark:bg-[#201914]">
+              {/* Portrait Container */}
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-elevated dark:border-[#293444] dark:bg-[#131B26]">
+                <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-[#182230]">
                   {personal.avatarUrl ? (
                     <img
                       src={personal.avatarUrl}
                       alt={`Portrait of ${personal.fullName}`}
-                      className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                      className="h-full w-full object-cover object-top"
                       loading="lazy"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center font-display text-4xl font-bold text-[#1F1612] dark:text-[#FAF4EE]">
+                    <div className="flex h-full w-full items-center justify-center font-display text-4xl font-bold text-slate-700 dark:text-[#F1F5F9]">
                       {personal.initials}
                     </div>
                   )}
-                </div>
-
-                {/* Clean minimal caption below the photo (never overlapping it) */}
-                <div className="flex items-center justify-between px-1.5 pb-1 pt-3.5">
-                  <div>
-                    <p className="font-display text-sm font-bold text-[#1F1612] dark:text-[#FAF4EE]">
-                      {personal.fullName}
-                    </p>
-                    <p className="font-mono text-[11px] text-[#7D6C5E] dark:text-[#9A8B7C]">
-                      {personal.shortBranch} Undergraduate
-                    </p>
-                  </div>
-                  <span className="rounded-full border border-[#E5D9CC] bg-[#FAF7F2] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#C2410C] dark:border-[#3A2E26] dark:bg-[#231B16] dark:text-[#FB923C]">
-                    {personal.graduationYear}
-                  </span>
                 </div>
               </div>
             </div>
