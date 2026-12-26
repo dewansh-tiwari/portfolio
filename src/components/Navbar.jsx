@@ -45,19 +45,21 @@ export default function Navbar({ theme, toggleTheme }) {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-6">
+    <header
+      className={`sticky top-0 z-40 w-full border-b transition-all duration-300 ${
+        scrolled
+          ? 'border-slate-200/90 bg-white/95 shadow-subtle backdrop-blur-md dark:border-[#293444] dark:bg-[#0B0E17]/95'
+          : 'border-slate-200/70 bg-white/85 backdrop-blur-md dark:border-[#293444]/80 dark:bg-[#0B0E17]/85'
+      }`}
+    >
       <nav
         aria-label="Primary navigation"
-        className={`mx-auto flex h-14 max-w-7xl items-center justify-between rounded-2xl border px-3.5 transition-all duration-300 sm:px-5 ${
-          scrolled
-            ? 'border-slate-200/90 bg-white/85 shadow-glass backdrop-blur-md dark:border-[#293444] dark:bg-[#131B26]/90'
-            : 'border-slate-200/70 bg-white/75 shadow-subtle backdrop-blur-md dark:border-[#293444]/80 dark:bg-[#131B26]/75'
-        }`}
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
         {/* Left: Gradient square DT logo + Full name */}
         <a
           href="#home"
-          className="group flex items-center gap-2.5 rounded-xl pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C]"
+          className="group flex shrink-0 items-center gap-2.5 pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C]"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#FB923C] via-[#F97316] to-[#EA580C] font-display text-xs font-bold tracking-tight text-white shadow-sm">
             {personal.initials}
@@ -67,36 +69,43 @@ export default function Navbar({ theme, toggleTheme }) {
           </span>
         </a>
 
-        {/* Center: Navigation links */}
-        <ul className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((link) => {
-            const isActive = activeId === link.id;
-            return (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  className={`relative rounded-xl px-3 py-1.5 text-[13px] font-medium transition-colors ${
-                    isActive
-                      ? 'text-slate-950 dark:text-white'
-                      : 'text-slate-600 hover:text-slate-950 dark:text-[#9CA3AF] dark:hover:text-[#F1F5F9]'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-xl border border-slate-200 bg-slate-100 dark:border-[#293444] dark:bg-[#182230]"
-                    />
-                  )}
-                  {link.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        {/* Right group: Straight-line navigation links + original icons */}
+        <div className="flex items-center gap-4 md:ml-auto md:gap-5">
+          {/* Navigation links (straight-line underline indicator) */}
+          <ul className="hidden items-center gap-5 md:flex">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeId === link.id;
+              return (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    className={`relative py-2 text-[13px] font-medium transition-colors ${
+                      isActive
+                        ? 'text-slate-950 dark:text-white'
+                        : 'text-slate-600 hover:text-slate-950 dark:text-[#9CA3AF] dark:hover:text-[#F1F5F9]'
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-line"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-gradient-to-r from-[#FB923C] to-[#EA580C]"
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
 
-        {/* Right: Resume, GitHub, LinkedIn, Theme Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+          <span
+            className="hidden h-5 w-px bg-slate-200 dark:bg-[#293444] md:block"
+            aria-hidden="true"
+          />
+
+          {/* Right actions: Resume, GitHub, LinkedIn, Theme Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
           <a
             href="#resume"
             className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-slate-800 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9] dark:hover:border-[#FB923C]/50 sm:inline-flex"
@@ -147,6 +156,7 @@ export default function Navbar({ theme, toggleTheme }) {
           >
             {mobileOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
           </button>
+          </div>
         </div>
       </nav>
 
