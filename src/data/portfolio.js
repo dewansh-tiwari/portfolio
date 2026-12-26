@@ -337,68 +337,7 @@ export const portfolioData = {
     ],
   },
 
-  achievements: [
-    {
-      title: 'Smart India Hackathon — Institute Finalist',
-      issuer: 'Ministry of Education Innovation Cell',
-      date: 'Sep 2025',
-      category: 'Hackathon',
-      description:
-        'Led a 6-member team to prototype an accessible campus grievance triage portal within 36 hours, selected among the top 5 teams at the institute round.',
-      verifyUrl: 'https://example.com/verify/sih',
-      certificateId: 'SIH-2025-INST-042',
-    },
-    {
-      title: 'AWS Cloud Practitioner Essentials',
-      issuer: 'Amazon Web Services Training',
-      date: 'Jun 2025',
-      category: 'Certification',
-      description:
-        'Completed foundational modules covering IAM, EC2, S3, VPC basics, cloud security shared responsibility, and deployment best practices.',
-      verifyUrl: 'https://example.com/verify/aws',
-      certificateId: 'AWS-CPE-2025-881',
-    },
-    {
-      title: 'Meta Front-End Developer Specialization',
-      issuer: 'Coursera · Meta',
-      date: 'Jan 2025',
-      category: 'Certification',
-      description:
-        'Hands-on coursework spanning semantic HTML, modern JavaScript, React architecture, component testing, and UX accessibility principles.',
-      verifyUrl: 'https://example.com/verify/meta',
-      certificateId: 'META-FE-2025-119',
-    },
-    {
-      title: 'CodeSprint Annual Programming Contest — Top 10',
-      issuer: 'Computer Science Society, NIT Surathkal',
-      date: 'Nov 2024',
-      category: 'Competition',
-      description:
-        'Ranked 8th out of 190+ undergraduate participants in a 3-hour algorithmic programming contest featuring graph and DP problems.',
-      verifyUrl: 'https://example.com/verify/codesprint',
-      certificateId: 'CSS-CS-2024-008',
-    },
-    {
-      title: 'Backend Engineering & Docker Workshop',
-      issuer: 'ACM Student Chapter',
-      date: 'Mar 2025',
-      category: 'Workshop',
-      description:
-        'Completed a weekend intensive covering REST API security, containerizing multi-service Node.js/PostgreSQL apps, and CI pipelines.',
-      verifyUrl: '',
-      certificateId: 'ACM-WS-2025-027',
-    },
-    {
-      title: 'Dean’s Academic Appreciation List',
-      issuer: 'NIT Surathkal',
-      date: '2024 – 2025',
-      category: 'Academic',
-      description:
-        'Recognized for maintaining consistent academic performance above 8.5 SGPA across consecutive engineering semesters.',
-      verifyUrl: '',
-      certificateId: '',
-    },
-  ],
+  achievements: [],
 
   leadership: [
     {
