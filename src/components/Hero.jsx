@@ -146,22 +146,6 @@ export default function Hero({ startIntro = true }) {
               </a>
             </div>
 
-            {/* Secondary social buttons */}
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              {socials.map(({ label, href, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  aria-label={label}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#293444] dark:bg-[#131B26]/70 dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-[#F1F5F9]"
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{label}</span>
-                </a>
-              ))}
-            </div>
           </motion.div>
 
           {/* Right Column (~40%): Profile Frame reveals right after name finishes typing */}
@@ -175,7 +159,8 @@ export default function Hero({ startIntro = true }) {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
           >
-            <div className="relative mx-auto w-full max-w-[400px]">
+            <div className="relative flex flex-col items-center gap-4 lg:flex-row lg:items-start lg:justify-end lg:gap-4">
+              <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[380px] lg:mx-0">
               {/* Soft ambient warm glow */}
               <div
                 aria-hidden="true"
@@ -218,6 +203,27 @@ export default function Hero({ startIntro = true }) {
                     {personal.graduationYear}
                   </span>
                 </div>
+              </div>
+              </div>
+
+              {/* Pill-shaped straight-line social icon bar on upper right */}
+              <div
+                aria-label="Social links"
+                className="flex flex-row items-center gap-2 rounded-full border border-slate-200/90 bg-white/85 p-1.5 shadow-glass backdrop-blur-md dark:border-[#293444] dark:bg-[#131B26]/90 lg:mt-2 lg:flex-col"
+              >
+                {socials.map(({ label, href, icon: Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    aria-label={label}
+                    title={label}
+                    className="group flex h-9 w-9 items-center justify-center rounded-full border border-transparent text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FB923C]/40 hover:bg-[#FB923C]/10 hover:text-[#F97316] dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/45 dark:hover:bg-[#FB923C]/15 dark:hover:text-[#FB923C]"
+                  >
+                    <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
+                  </a>
+                ))}
               </div>
             </div>
           </motion.div>
