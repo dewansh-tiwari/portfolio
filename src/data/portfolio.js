@@ -240,7 +240,7 @@ export const portfolioData = {
       institutionUrl: 'https://www.rkgit.edu.in/',
       location: '5 KM Stone, Delhi-Meerut Road, Ghaziabad, Uttar Pradesh',
       duration: '2024 – 2028',
-      grade: '',
+      grade: 'CGPA: 7.29',
       backgroundImage: '/images/rkgit-bg.jpg',
       highlights: [
         'Specialization: Artificial Intelligence & Machine Learning (CSE-AIML).',

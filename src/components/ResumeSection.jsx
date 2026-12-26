@@ -106,7 +106,8 @@ export default function ResumeSection() {
                     <div>
                       <p className="font-semibold text-zinc-900">{edu.institution}</p>
                       <p className="text-zinc-600">
-                        {edu.degree} · {edu.grade}
+                        {edu.degree}
+                        {edu.grade ? ` · ${edu.grade}` : ''}
                       </p>
                     </div>
                     <span className="font-mono text-zinc-500">{edu.duration}</span>
