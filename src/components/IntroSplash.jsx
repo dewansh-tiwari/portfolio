@@ -77,18 +77,35 @@ export default function IntroSplash({ onComplete }) {
     onComplete?.();
   }, [onComplete]);
 
-  // Lock page scroll while intro is active
+  // Lock page scroll while intro is active, and always unlock on dismiss/unmount
   useEffect(() => {
     if (prefersReduced) {
       dismiss();
       return;
     }
-    const prevOverflow = document.body.style.overflow;
+    if (!visible) {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      return;
+    }
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
-  }, [prefersReduced, dismiss]);
+  }, [prefersReduced, visible, dismiss]);
+
+  // Allow visitors to scroll past the intro immediately using the mouse wheel or trackpad
+  useEffect(() => {
+    if (!visible) return;
+    const onWheel = () => {
+      if (phase === 'waiting') {
+        dismiss();
+      }
+    };
+    window.addEventListener('wheel', onWheel, { passive: true });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [visible, phase, dismiss]);
 
   // Phase 1: Auto-type the short code snippet inside the laptop
   useEffect(() => {
@@ -321,7 +338,7 @@ export default function IntroSplash({ onComplete }) {
                 <p className="mt-5 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E7F70]">
                   {phase === 'typing'
                     ? 'Writing startup script...'
-                    : 'Hit Enter on your keyboard or click the button'}
+                    : 'Press Enter to launch · or scroll to explore'}
                 </p>
               </motion.div>
             )}
