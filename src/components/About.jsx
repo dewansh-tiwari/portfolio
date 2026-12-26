@@ -44,18 +44,12 @@ export default function About() {
               {/* Portrait Container */}
               <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-elevated dark:border-[#293444] dark:bg-[#131B26]">
                 <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-[#182230]">
-                  {personal.avatarUrl ? (
-                    <img
-                      src={personal.avatarUrl}
-                      alt={`Portrait of ${personal.fullName}`}
-                      className="h-full w-full object-cover object-top"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center font-display text-4xl font-bold text-slate-700 dark:text-[#F1F5F9]">
-                      {personal.initials}
-                    </div>
-                  )}
+                  <img
+                    src="/images/about-portrait.jpg"
+                    alt={`Portrait of ${personal.fullName}`}
+                    className="h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
                 </div>
               </div>
             </div>
