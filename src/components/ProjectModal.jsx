@@ -38,7 +38,7 @@ export default function ProjectModal({ project, onClose }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-2.5 backdrop-blur-sm sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -46,9 +46,9 @@ export default function ProjectModal({ project, onClose }) {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-elevated dark:border-[#293444] dark:bg-[#131B26]"
+            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-elevated dark:border-[#293444] dark:bg-[#131B26] sm:max-h-[90vh]"
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 px-6 py-4 backdrop-blur-sm dark:border-[#293444] dark:bg-[#131B26]/95">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-sm dark:border-[#293444] dark:bg-[#131B26]/95 sm:px-6 sm:py-4">
               <div className="flex items-center gap-2.5">
                 <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-900 dark:bg-[#182230] dark:text-[#FB923C]">
                   {project.category}
@@ -75,11 +75,11 @@ export default function ProjectModal({ project, onClose }) {
               </div>
             )}
 
-            <div className="space-y-7 p-6 sm:p-8">
+            <div className="space-y-6 p-4 sm:space-y-7 sm:p-8">
               <div>
                 <h3
                   id="project-modal-title"
-                  className="font-display text-2xl font-bold text-slate-900 dark:text-[#F1F5F9] sm:text-3xl"
+                  className="font-display text-xl font-bold text-slate-900 dark:text-[#F1F5F9] sm:text-3xl"
                 >
                   {project.title}
                 </h3>

@@ -8,10 +8,30 @@
     scroll-padding-top: 5.5rem;
     overflow-x: clip;
     overflow-y: auto;
+    /* Fluid scaling: shrinks smoothly on zoom-in / narrow screens, grows smoothly on zoom-out */
+    font-size: clamp(13.5px, 3.8vw, 15.5px);
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: clamp(12.5px, 0.42vw + 10px, 18.5px);
+    }
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
   }
 
   body {
     overflow-x: clip;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   h1,

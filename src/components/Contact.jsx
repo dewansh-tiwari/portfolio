@@ -21,6 +21,7 @@ export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: 'idle', message: '' });
+  const [copied, setCopied] = useState(false);
   const hasRealEmail =
     Boolean(personal.email) && !personal.email.includes('example.com');
 

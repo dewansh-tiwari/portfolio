@@ -74,19 +74,19 @@ export default function ResumeSection() {
         <Reveal>
           <div
             id="printable-resume"
-            className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-7 text-zinc-900 shadow-subtle dark:border-[#293444] sm:p-10"
+            className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-4 text-zinc-900 shadow-subtle dark:border-[#293444] sm:p-10"
           >
             <div className="border-b-2 border-zinc-900 pb-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-2xl font-bold text-zinc-900">
+                <h3 className="font-display text-xl font-bold text-zinc-900 sm:text-2xl">
                   {personal.fullName}
                 </h3>
                 <span className="font-mono text-xs text-zinc-600">{personal.location}</span>
               </div>
-              <p className="mt-1 text-sm font-medium text-zinc-700">
+              <p className="mt-1 text-xs font-medium text-zinc-700 sm:text-sm">
                 {personal.degree} · {personal.specialization} ({personal.graduationYear})
               </p>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-zinc-600">
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 break-all font-mono text-[10px] text-zinc-600 sm:break-normal sm:text-[11px]">
                 {personal.email && !personal.email.includes('example.com') && (
                   <span>{personal.email}</span>
                 )}

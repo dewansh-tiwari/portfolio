@@ -18,7 +18,7 @@ const CLIMAX_SCENES = [
     main: 'LOADING!',
     accent: false,
     className:
-      'font-display text-5xl font-black uppercase tracking-[0.14em] text-[#FB923C] sm:text-7xl',
+      'font-display text-4xl font-black uppercase tracking-[0.12em] text-[#FB923C] sm:text-7xl sm:tracking-[0.14em]',
     duration: 950,
   },
   {
@@ -27,7 +27,7 @@ const CLIMAX_SCENES = [
     main: 'SETTING THINGS UP',
     accent: false,
     className:
-      'font-display text-3xl font-extrabold uppercase tracking-[0.22em] text-[#FAF4EE] sm:text-6xl',
+      'font-display text-2xl font-extrabold uppercase tracking-[0.14em] text-[#FAF4EE] sm:text-6xl sm:tracking-[0.22em]',
     duration: 1100,
   },
   {
@@ -36,7 +36,7 @@ const CLIMAX_SCENES = [
     main: 'ALMOST THERE',
     accent: false,
     className:
-      'font-display text-4xl font-extrabold uppercase tracking-[0.2em] text-[#FDBA74] sm:text-6xl',
+      'font-display text-3xl font-extrabold uppercase tracking-[0.14em] text-[#FDBA74] sm:text-6xl sm:tracking-[0.2em]',
     duration: 1050,
   },
   {
@@ -45,7 +45,7 @@ const CLIMAX_SCENES = [
     main: 'READY !',
     accent: false,
     className:
-      'font-display text-6xl font-black uppercase tracking-[0.18em] text-[#FAF4EE] sm:text-8xl',
+      'font-display text-5xl font-black uppercase tracking-[0.14em] text-[#FAF4EE] sm:text-8xl sm:tracking-[0.18em]',
     duration: 1050,
   },
   {
@@ -95,7 +95,8 @@ export default function IntroSplash({ onComplete }) {
     };
   }, [prefersReduced, visible, dismiss]);
 
-  // Allow visitors to scroll past the intro immediately using the mouse wheel or trackpad
+  // Allow desktop visitors to scroll past the intro immediately with mouse wheel / trackpad
+  // (touch scrolling is intentionally excluded so mobile users can tap Press Enter or Skip reliably)
   useEffect(() => {
     if (!visible) return;
     const onWheel = () => {
@@ -104,7 +105,9 @@ export default function IntroSplash({ onComplete }) {
       }
     };
     window.addEventListener('wheel', onWheel, { passive: true });
-    return () => window.removeEventListener('wheel', onWheel);
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+    };
   }, [visible, phase, dismiss]);
 
   // Phase 1: Auto-type the short code snippet inside the laptop
@@ -186,7 +189,7 @@ export default function IntroSplash({ onComplete }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.04 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#090706] px-5 text-[#FAF4EE]"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden overscroll-none bg-[#090706] px-4 text-[#FAF4EE] sm:px-5"
         >
           {/* Subtle architectural dot grid (fades during climax for pure cinema feel) */}
           <div
@@ -237,7 +240,7 @@ export default function IntroSplash({ onComplete }) {
           <button
             type="button"
             onClick={dismiss}
-            className="absolute right-5 top-5 z-30 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#D1C3B6] transition-colors hover:border-[#FB923C]/60 hover:text-white sm:right-8 sm:top-7"
+            className="absolute right-4 top-3 z-30 min-h-[36px] touch-manipulation rounded-full border border-white/15 bg-white/10 px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest text-[#FAF4EE] backdrop-blur-sm transition-colors hover:border-[#FB923C]/60 hover:text-white sm:right-8 sm:top-4 sm:text-[11px]"
           >
             Skip
           </button>
@@ -251,7 +254,7 @@ export default function IntroSplash({ onComplete }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 1.18, filter: 'blur(8px)' }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 w-full max-w-2xl"
+                className="relative z-10 w-full max-w-[min(42rem,94vw)]"
               >
                 {/* Laptop Lid / Bezel */}
                 <div className="relative rounded-t-2xl border border-[#3A2E26] bg-[#1A1512] p-2.5 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)] sm:rounded-t-3xl sm:p-3.5">
@@ -311,7 +314,7 @@ export default function IntroSplash({ onComplete }) {
                             <button
                               type="button"
                               onClick={triggerClimax}
-                              className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#FB923C] to-[#EA580C] px-3.5 py-1.5 font-sans text-xs font-semibold text-white shadow-md transition-transform hover:scale-[1.03] active:scale-[0.98]"
+                              className="ml-auto inline-flex min-h-[40px] touch-manipulation items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#FB923C] to-[#EA580C] px-4 py-2 font-sans text-xs font-semibold text-white shadow-md transition-transform hover:scale-[1.03] active:scale-[0.98]"
                             >
                               Press Enter
                               <CornerDownLeft className="h-3.5 w-3.5" />
@@ -331,14 +334,14 @@ export default function IntroSplash({ onComplete }) {
                 </div>
 
                 {/* Laptop Base */}
-                <div className="relative mx-auto h-3.5 w-[108%] -translate-x-[3.7%] rounded-b-xl border border-t-0 border-[#3F332A] bg-gradient-to-b from-[#3A3029] via-[#261F1B] to-[#1A1512] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.85)] sm:h-4">
-                  <div className="mx-auto h-1.5 w-24 rounded-b-md bg-[#110E0C]/80" />
+                <div className="relative mx-auto h-3 w-[104%] -translate-x-[2%] rounded-b-xl border border-t-0 border-[#3F332A] bg-gradient-to-b from-[#3A3029] via-[#261F1B] to-[#1A1512] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.85)] sm:h-4 sm:w-[108%] sm:-translate-x-[3.7%]">
+                  <div className="mx-auto h-1.5 w-20 rounded-b-md bg-[#110E0C]/80 sm:w-24" />
                 </div>
 
-                <p className="mt-5 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E7F70]">
+                <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E7F70] sm:text-[11px] sm:tracking-[0.2em]">
                   {phase === 'typing'
                     ? 'Writing startup script...'
-                    : 'Press Enter to launch · or scroll to explore'}
+                    : 'Press Enter or tap to launch · scroll to skip'}
                 </p>
               </motion.div>
             )}
@@ -370,7 +373,7 @@ export default function IntroSplash({ onComplete }) {
                     <p className="font-mono text-xs uppercase tracking-[0.4em] text-[#D1C3B6] sm:text-sm">
                       Welcome to
                     </p>
-                    <h1 className="mt-3 font-display text-4xl font-black uppercase leading-[1.06] tracking-tight text-[#FAF4EE] sm:text-7xl lg:text-8xl">
+                    <h1 className="mt-3 font-display text-3xl font-black uppercase leading-[1.08] tracking-tight text-[#FAF4EE] sm:text-7xl lg:text-8xl">
                       <span className="font-serif font-medium italic normal-case text-[#FB923C]">
                         Dewansh&apos;s
                       </span>{' '}

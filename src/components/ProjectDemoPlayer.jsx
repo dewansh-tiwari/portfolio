@@ -120,9 +120,9 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
         </AnimatePresence>
 
         {/* Top status badge */}
-        <div className="absolute left-3 top-3 flex items-center gap-2">
+        <div className="absolute left-2 top-2 flex items-center gap-2 sm:left-3 sm:top-3">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider backdrop-blur-md ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider backdrop-blur-md sm:px-2.5 sm:py-1 sm:text-[10px] ${
               isPlaying
                 ? 'border border-[#FB923C]/50 bg-slate-950/80 text-[#FB923C]'
                 : isStopped
@@ -139,29 +139,29 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
                   : 'bg-emerald-300'
               }`}
             />
-            {isPlaying ? 'Live Demo Running' : isStopped ? 'Demo Stopped' : 'Demo Complete'}
+            {isPlaying ? 'Demo Live' : isStopped ? 'Stopped' : 'Complete'}
           </span>
         </div>
 
         {/* Floating quick stop/start control in top-right */}
-        <div className="absolute right-3 top-3 flex items-center gap-2">
+        <div className="absolute right-2 top-2 flex items-center gap-2 sm:right-3 sm:top-3">
           {isPlaying ? (
             <button
               type="button"
               onClick={handleStop}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/60 bg-rose-500/90 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-rose-600"
+              className="inline-flex items-center gap-1 rounded-lg border border-rose-400/60 bg-rose-500/90 px-2.5 py-1 text-[10px] font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-rose-600 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
             >
-              <Square className="h-3 w-3 fill-current" />
+              <Square className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
               Stop Demo
             </button>
           ) : (
             <button
               type="button"
               onClick={handleStartOrResume}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#FB923C] to-[#F97316] px-3 py-1.5 text-xs font-semibold text-white shadow-lg transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#FB923C] to-[#F97316] px-2.5 py-1 text-[10px] font-semibold text-white shadow-lg transition-opacity hover:opacity-90 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
             >
-              <Play className="h-3 w-3 fill-current" />
-              {isFinished ? 'Replay Demo' : 'Start Demo'}
+              <Play className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
+              {isFinished ? 'Replay' : 'Start'}
             </button>
           )}
         </div>

@@ -70,16 +70,16 @@ export default function Navbar({ theme, toggleTheme }) {
         </a>
 
         {/* Right group: Straight-line navigation links + original icons */}
-        <div className="flex items-center gap-4 md:ml-auto md:gap-5">
+        <div className="flex shrink-0 items-center gap-3 md:ml-auto lg:gap-5">
           {/* Navigation links (straight-line underline indicator) */}
-          <ul className="hidden items-center gap-5 md:flex">
+          <ul className="hidden items-center gap-3 md:flex lg:gap-5">
             {NAV_LINKS.map((link) => {
               const isActive = activeId === link.id;
               return (
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
-                    className={`relative py-2 text-[13px] font-medium transition-colors ${
+                    className={`relative whitespace-nowrap py-2 text-[13px] font-medium transition-colors ${
                       isActive
                         ? 'text-slate-950 dark:text-white'
                         : 'text-slate-600 hover:text-slate-950 dark:text-[#9CA3AF] dark:hover:text-[#F1F5F9]'
@@ -168,7 +168,7 @@ export default function Navbar({ theme, toggleTheme }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-elevated backdrop-blur-md dark:border-[#293444] dark:bg-[#131B26]/95 md:hidden"
+            className="mx-auto mt-2 max-h-[calc(100dvh-5.5rem)] max-w-7xl overflow-y-auto rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-elevated backdrop-blur-md dark:border-[#293444] dark:bg-[#131B26]/95 md:hidden"
           >
             <div className="grid grid-cols-2 gap-1.5">
               {NAV_LINKS.map((link) => (
@@ -194,6 +194,34 @@ export default function Navbar({ theme, toggleTheme }) {
               <Download className="h-4 w-4" />
               Download Resume
             </a>
+            {(personal.social.github || personal.social.linkedin) && (
+              <div className="mt-2.5 flex items-center gap-2 border-t border-slate-200/80 pt-2.5 dark:border-[#293444]">
+                {personal.social.github && (
+                  <a
+                    href={personal.social.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-[#FB923C]/50 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9]"
+                  >
+                    <Github className="h-3.5 w-3.5" />
+                    GitHub
+                  </a>
+                )}
+                {personal.social.linkedin && (
+                  <a
+                    href={personal.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-[#FB923C]/50 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9]"
+                  >
+                    <Linkedin className="h-3.5 w-3.5" />
+                    LinkedIn
+                  </a>
+                )}
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

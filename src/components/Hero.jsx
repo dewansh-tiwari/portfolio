@@ -9,6 +9,7 @@ import {
   Mail,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import RoleTypewriter from './RoleTypewriter';
 
 const TYPE_SPEED_MS = 85;
 
@@ -75,7 +76,7 @@ export default function Hero({ startIntro = true }) {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pt-16">
+      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pt-16">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column (~60%): Hero Typography & CTAs */}
           <motion.div
@@ -85,16 +86,16 @@ export default function Hero({ startIntro = true }) {
             className="lg:col-span-7"
           >
             {/* Availability indicator */}
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-700 backdrop-blur-sm dark:border-[#293444] dark:bg-[#131B26]/90 dark:text-[#F1F5F9]">
-              <span className="relative flex h-2 w-2">
+            <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-2xl border border-slate-200 bg-white/85 px-3.5 py-1.5 text-[11px] font-medium leading-snug text-slate-700 backdrop-blur-sm dark:border-[#293444] dark:bg-[#131B26]/90 dark:text-[#F1F5F9] sm:rounded-full sm:text-xs">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              {personal.availability}
+              <span>{personal.availability}</span>
             </div>
 
             {/* Main heading with orange gradient typed name */}
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 dark:text-[#F1F5F9] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-950 dark:text-[#F1F5F9] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
               Hi, I&apos;m{' '}
               <span className="bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] bg-clip-text text-transparent">
                 {fullName.slice(0, typedLength)}
@@ -107,39 +108,37 @@ export default function Hero({ startIntro = true }) {
               )}
             </h1>
 
-            {/* Subtitle */}
-            <p className="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#FB923C] sm:text-sm">
-              {personal.title}
-            </p>
+            {/* Multi-font looping Role Typewriter (works on both laptop & mobile) */}
+            <RoleTypewriter />
 
             {/* Description */}
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF] sm:mt-5 sm:text-base">
               {personal.heroIntro}
             </p>
 
             {/* Inline information row */}
-            <div className="mt-5 inline-flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2 font-mono text-xs text-slate-700 dark:border-[#293444] dark:bg-[#131B26]/80 dark:text-[#9CA3AF]">
+            <div className="mt-5 flex w-fit max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2 font-mono text-[11px] text-slate-700 dark:border-[#293444] dark:bg-[#131B26]/80 dark:text-[#9CA3AF] sm:text-xs">
               <span>
                 Graduation: <strong className="font-semibold text-slate-900 dark:text-[#F1F5F9]">{personal.graduationYear}</strong>
               </span>
-              <span className="text-slate-300 dark:text-[#293444]">|</span>
+              <span className="hidden text-slate-300 dark:text-[#293444] sm:inline">|</span>
               <span>B.Tech {personal.shortBranch}</span>
-              <span className="text-slate-300 dark:text-[#293444]">|</span>
-              <span>{personal.college}</span>
+              <span className="hidden text-slate-300 dark:text-[#293444] sm:inline">|</span>
+              <span className="w-full sm:w-auto">{personal.college}</span>
             </div>
 
             {/* Primary CTA buttons */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95 sm:px-5"
               >
                 Explore Projects
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#resume"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-5 py-2.5 text-sm font-medium text-slate-900 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26]/90 dark:text-[#F1F5F9] dark:hover:border-[#FB923C]/60"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-4 py-2.5 text-sm font-medium text-slate-900 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26]/90 dark:text-[#F1F5F9] dark:hover:border-[#FB923C]/60 sm:px-5"
               >
                 <Download className="h-4 w-4" />
                 View Resume
@@ -176,7 +175,7 @@ export default function Hero({ startIntro = true }) {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
           >
-            <div className="relative mx-auto w-full max-w-[380px] sm:max-w-[400px]">
+            <div className="relative mx-auto w-[min(100%,21rem)] px-2 sm:w-[min(100%,25rem)] sm:px-0">
               {/* Soft ambient warm glow */}
               <div
                 aria-hidden="true"
@@ -186,7 +185,7 @@ export default function Hero({ startIntro = true }) {
               {/* Subtle offset geometric back-plate */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-3 -left-3 h-full w-full rounded-[28px] border border-[#C2410C]/25 bg-gradient-to-br from-[#FDE6D2]/60 to-[#FAD4B4]/40 dark:border-[#FB923C]/25 dark:from-[#231B16]/70 dark:to-[#181310]/50"
+                className="pointer-events-none absolute -bottom-2.5 -left-1.5 h-full w-full rounded-[28px] border border-[#C2410C]/25 bg-gradient-to-br from-[#FDE6D2]/60 to-[#FAD4B4]/40 dark:border-[#FB923C]/25 dark:from-[#231B16]/70 dark:to-[#181310]/50 sm:-bottom-3 sm:-left-3"
               />
 
               {/* Clean outer mat frame */}

@@ -34,7 +34,7 @@ export default function About() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Editorial Framed Portrait (zero overlays on photo) */}
           <Reveal className="lg:col-span-5">
-            <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[390px]">
+            <div className="relative mx-auto w-[min(100%,22rem)] sm:w-[min(100%,24.5rem)]">
               {/* Subtle ambient halo behind portrait */}
               <div
                 className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#FB923C]/20 via-[#F97316]/15 to-[#EA580C]/20 blur-xl"
@@ -63,7 +63,7 @@ export default function About() {
               </p>
               <h2
                 id="about-heading"
-                className="font-display text-4xl font-extrabold tracking-tight text-[#1F1612] dark:text-[#FAF4EE] sm:text-5xl"
+                className="font-display text-3xl font-extrabold tracking-tight text-[#1F1612] dark:text-[#FAF4EE] sm:text-5xl"
               >
                 Background &amp; engineering{' '}
                 <span className="font-serif font-medium italic text-[#C2410C] dark:text-[#FB923C]">
@@ -73,7 +73,7 @@ export default function About() {
             </div>
 
             {leadParagraph && (
-              <p className="border-l-2 border-[#C2410C] pl-5 text-lg font-medium leading-8 text-[#2B1F1A] dark:border-[#FB923C] dark:text-[#F3EAE2] sm:text-[1.15rem]">
+              <p className="border-l-2 border-[#C2410C] pl-4 text-base font-medium leading-7 text-[#2B1F1A] dark:border-[#FB923C] dark:text-[#F3EAE2] sm:pl-5 sm:text-[1.15rem] sm:leading-8">
                 {leadParagraph}
               </p>
             )}

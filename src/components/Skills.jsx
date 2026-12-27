@@ -139,7 +139,7 @@ export default function Skills() {
         <div
           role="tablist"
           aria-label="Skill categories"
-          className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 lg:hidden [scrollbar-width:none]"
+          className="-mx-4 mb-6 flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-4 px-4 pb-2 lg:hidden [scrollbar-width:none]"
         >
           {categories.map((cat, idx) => {
             const Icon = CATEGORY_ICONS[cat.icon] || Code2;
@@ -242,7 +242,7 @@ export default function Skills() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReduced ? false : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-6 rounded-3xl border border-[#E7DCD1] bg-white/75 p-5 shadow-[0_14px_40px_-24px_rgba(31,22,18,0.18)] backdrop-blur-sm dark:border-[#2D241E] dark:bg-[#13100E]/90 sm:p-7"
+                className="space-y-5 rounded-2xl border border-[#E7DCD1] bg-white/75 p-4 shadow-[0_14px_40px_-24px_rgba(31,22,18,0.18)] backdrop-blur-sm dark:border-[#2D241E] dark:bg-[#13100E]/90 sm:space-y-6 sm:rounded-3xl sm:p-7"
               >
                 {/* Selected Category Header */}
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#EFE5DA] pb-5 dark:border-[#261E19]">
