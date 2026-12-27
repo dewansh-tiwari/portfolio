@@ -55,16 +55,58 @@ export default function Navbar({ theme, toggleTheme }) {
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
-        {/* Left: Gradient square DT logo + Full name */}
+        {/* Left: Distinctive </> Developer Badge + Editorial Name Wordmark */}
         <a
           href="#home"
           className="group flex shrink-0 items-center gap-2.5 pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#FB923C] via-[#F97316] to-[#EA580C] font-display text-xs font-bold tracking-tight text-white shadow-sm">
-            {personal.initials}
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#FB923C]/50 bg-[#1A130F] shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:border-[#FB923C] group-hover:shadow-[0_0_16px_rgba(251,146,60,0.35)]">
+            <svg
+              viewBox="0 0 36 36"
+              fill="none"
+              aria-hidden="true"
+              className="h-5 w-5"
+            >
+              <defs>
+                <linearGradient id="navLogoGrad" x1="4" y1="6" x2="32" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#FDBA74" />
+                  <stop offset="50%" stopColor="#FB923C" />
+                  <stop offset="100%" stopColor="#EA580C" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M11 11L4.5 18L11 25"
+                stroke="#FAF4EE"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M25 11L31.5 18L25 25"
+                stroke="#FAF4EE"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M20.5 8.5L15.5 27.5"
+                stroke="url(#navLogoGrad)"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
           </span>
-          <span className="hidden font-display text-sm font-semibold tracking-tight text-slate-900 dark:text-[#F1F5F9] sm:inline">
-            {personal.fullName}
+
+          <span className="hidden flex-col leading-none sm:flex">
+            <span className="font-display text-sm font-bold tracking-tight text-slate-900 dark:text-[#FAF4EE]">
+              {personal.firstName}{' '}
+              <span className="font-serif font-semibold italic text-[#EA580C] dark:text-[#FB923C]">
+                {personal.lastName}
+              </span>
+            </span>
+            <span className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-slate-500 dark:text-[#9A8B7C]">
+              Dev Portfolio
+            </span>
           </span>
         </a>
 
