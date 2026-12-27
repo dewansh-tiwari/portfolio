@@ -2,11 +2,7 @@ import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import {
   AlertCircle,
-  Check,
   CheckCircle2,
-  Copy,
-  Github,
-  Linkedin,
   Send,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
@@ -21,9 +17,12 @@ export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: 'idle', message: '' });
-  const [copied, setCopied] = useState(false);
-  const hasRealEmail =
-    Boolean(personal.email) && !personal.email.includes('example.com');
+  const whatsappNumber = (personal.phone || '').replace(/[^\d]/g, '');
+  const whatsappUrl = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+        'Hi Dewansh, I visited your portfolio and would like to connect!'
+      )}`
+    : '';
 
   const validate = () => {
     const next = {};
@@ -46,16 +45,6 @@ export default function Contact() {
     setForm((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
-    }
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(personal.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback ignored cleanly
     }
   };
 
@@ -113,85 +102,34 @@ export default function Contact() {
 
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="space-y-6 lg:col-span-5">
-            {hasRealEmail ? (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#FB923C]">
-                  Direct Email
-                </p>
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <a
-                    href={`mailto:${personal.email}`}
-                    className="truncate font-display text-base font-semibold text-slate-900 hover:text-[#FB923C] dark:text-[#F1F5F9] dark:hover:text-[#FB923C]"
-                  >
-                    {personal.email}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-[#293444] dark:bg-[#182230] dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-white"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-500" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        Copy
-                      </>
-                    )}
-                  </button>
-                </div>
-                <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-[#9CA3AF]">
-                  Usually responds within 24–48 hours for internship, hiring, or project inquiries.
-                </p>
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#FB923C]">
-                  Availability
-                </p>
-                <p className="mt-2 font-display text-base font-semibold text-slate-900 dark:text-[#F1F5F9]">
-                  {personal.availability}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-[#9CA3AF]">
-                  Send a message using the form or connect directly on LinkedIn or GitHub. Usually responds within 24–48 hours.
-                </p>
-              </div>
-            )}
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-[#FB923C]">
+                Direct Chat
+              </p>
+              <p className="mt-2 font-display text-lg font-bold text-slate-900 dark:text-[#F1F5F9]">
+                Let&apos;s chat on WhatsApp
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-[#9CA3AF]">
+                Reach out directly for internships, collaborations, or project inquiries. Your message opens straight in WhatsApp.
+              </p>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              <a
-                href={personal.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#FB923C]/50"
-              >
-                <span className="inline-flex items-center gap-3">
-                  <Linkedin className="h-4 w-4 text-[#FB923C]" />
-                  LinkedIn Profile
-                </span>
-                <span className="font-mono text-xs text-slate-400 dark:text-[#9CA3AF]">
-                  Connect ↗
-                </span>
-              </a>
-
-              <a
-                href={personal.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#EA580C]/50"
-              >
-                <span className="inline-flex items-center gap-3">
-                  <Github className="h-4 w-4 text-[#EA580C]" />
-                  GitHub Repositories
-                </span>
-                <span className="font-mono text-xs text-slate-400 dark:text-[#9CA3AF]">
-                  Explore ↗
-                </span>
-              </a>
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-[#0B1F13] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#20BD5A]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.78 14.08c-.24.67-1.41 1.28-1.94 1.36-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.61-2.89-1.25-4.78-4.18-4.92-4.37-.14-.19-1.17-1.56-1.17-2.97 0-1.42.74-2.11 1.01-2.4.26-.29.58-.36.77-.36.19 0 .39 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.36Z" />
+                  </svg>
+                  <span>Chat with me on WhatsApp</span>
+                </a>
+              )}
             </div>
           </Reveal>
 

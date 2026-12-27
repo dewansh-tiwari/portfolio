@@ -90,7 +90,6 @@ export default function ResumeSection() {
                 {personal.email && !personal.email.includes('example.com') && (
                   <span>{personal.email}</span>
                 )}
-                {personal.phone && <span>{personal.phone}</span>}
                 <span>{personal.social.github.replace(/^https?:\/\//, '')}</span>
                 <span>{personal.social.linkedin.replace(/^https?:\/\//, '')}</span>
               </div>

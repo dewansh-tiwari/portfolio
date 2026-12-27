@@ -78,9 +78,34 @@ export default function Hero({ startIntro = true }) {
       id="home"
       className="relative overflow-hidden bg-slate-50 dark:bg-[#0B0E17]"
     >
-      {/* Subtle dotted-grid + soft ambient blue & teal background lighting */}
+      {/* Custom abstract obsidian & burnt-orange hero background */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          className="h-full w-full object-cover object-center opacity-15 dark:opacity-85"
+          loading="eager"
+        />
+        {/* Soft atmospheric veil to keep text ultra-readable in both themes */}
+        <div
+          className="absolute inset-0 dark:hidden"
+          style={{
+            background:
+              'linear-gradient(110deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.84) 55%, rgba(254, 243, 232, 0.78) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 hidden dark:block"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(11, 14, 23, 0.35) 0%, rgba(11, 14, 23, 0.25) 60%, rgba(11, 14, 23, 0.88) 100%)',
+          }}
+        />
+      </div>
+
+      {/* Subtle dotted-grid + soft ambient orange background lighting */}
       <div
-        className="bg-arch-grid pointer-events-none absolute inset-0 opacity-90 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+        className="bg-arch-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)] dark:opacity-40"
         aria-hidden="true"
       />
       <div
