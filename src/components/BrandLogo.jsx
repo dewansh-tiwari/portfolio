@@ -8,38 +8,42 @@ export default function BrandLogo({ className = 'h-9 w-9' }) {
       className={`shrink-0 transition-transform duration-300 group-hover:scale-105 ${className}`}
     >
       <defs>
-        <linearGradient id="brandDtOrange" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FB923C" />
-          <stop offset="52%" stopColor="#F97316" />
-          <stop offset="100%" stopColor="#C2410C" />
+        <linearGradient id="brandCleanBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1E1713" />
+          <stop offset="100%" stopColor="#0B0E17" />
         </linearGradient>
-        <linearGradient id="brandDtShine" x1="12" y1="4" x2="52" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.32" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        <linearGradient id="brandCleanAccent" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FDBA74" />
+          <stop offset="50%" stopColor="#FB923C" />
+          <stop offset="100%" stopColor="#EA580C" />
         </linearGradient>
       </defs>
 
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandDtOrange)" />
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandDtShine)" />
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandCleanBg)" />
       <rect
         x="3"
         y="3"
         width="58"
         height="58"
         rx="15"
-        stroke="#1F1612"
-        strokeOpacity="0.16"
+        stroke="url(#brandCleanAccent)"
         strokeWidth="2"
       />
 
-      <path
-        d="M14.5 18.5H26C33.8 18.5 38.6 23.8 38.6 32C38.6 40.2 33.8 45.5 26 45.5H14.5V18.5ZM20.8 24.4V39.6H25.7C30.1 39.6 32.3 36.8 32.3 32C32.3 27.2 30.1 24.4 25.7 24.4H20.8Z"
-        fill="#FFFFFF"
-      />
-      <path
-        d="M35.5 18.5H50.5V24.4H45.6V45.5H39.4V24.4H35.5V18.5Z"
-        fill="#1F1612"
-      />
+      <text
+        x="50%"
+        y="53%"
+        dominantBaseline="middle"
+        textAnchor="middle"
+        style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
+        fontStyle="italic"
+        fontWeight="700"
+        fontSize="29"
+        letterSpacing="-1.5"
+      >
+        <tspan fill="#FAF4EE">D</tspan>
+        <tspan fill="url(#brandCleanAccent)">T</tspan>
+      </text>
     </svg>
   );
 }
