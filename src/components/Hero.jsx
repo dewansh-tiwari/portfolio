@@ -47,13 +47,29 @@ export default function Hero({ startIntro = true }) {
     Boolean(personal.email) && !personal.email.includes('example.com');
 
   const socials = [
-    { label: 'GitHub', href: personal.social.github, icon: Github },
-    { label: 'LinkedIn', href: personal.social.linkedin, icon: Linkedin },
-    { label: 'LeetCode', href: personal.social.leetcode, icon: Code2 },
+    {
+      label: 'GitHub',
+      href: personal.social.github,
+      icon: Github,
+      iconClass: 'text-[#181717] dark:text-white',
+    },
+    {
+      label: 'LinkedIn',
+      href: personal.social.linkedin,
+      icon: Linkedin,
+      iconClass: 'text-[#0A66C2]',
+    },
+    {
+      label: 'LeetCode',
+      href: personal.social.leetcode,
+      icon: Code2,
+      iconClass: 'text-[#FFA116]',
+    },
     {
       label: 'Email',
       href: hasRealEmail ? `mailto:${personal.email}` : '#contact',
       icon: Mail,
+      iconClass: 'text-[#EA4335]',
     },
   ].filter((item) => Boolean(item.href));
 
@@ -147,16 +163,16 @@ export default function Hero({ startIntro = true }) {
 
             {/* Secondary social buttons below Explore Projects */}
             <div className="mt-6 flex flex-wrap items-center gap-2">
-              {socials.map(({ label, href, icon: Icon }) => (
+              {socials.map(({ label, href, icon: Icon, iconClass }) => (
                 <a
                   key={label}
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={label}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#293444] dark:bg-[#131B26]/70 dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-[#F1F5F9]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#293444] dark:bg-[#131B26]/70 dark:text-[#E2E8F0] dark:hover:border-[#FB923C]/50 dark:hover:text-white"
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className={`h-3.5 w-3.5 ${iconClass}`} />
                   <span>{label}</span>
                 </a>
               ))}
