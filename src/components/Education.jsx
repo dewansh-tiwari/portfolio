@@ -193,25 +193,18 @@ export default function Education({ education = portfolioData.education }) {
                           )}
                         </div>
 
-                        {(showDuration || showGrade) && (
+                        {showDuration && (
                           <div className="flex flex-col items-start gap-1.5 sm:items-end">
-                            {showDuration && (
-                              <span
-                                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs ${
-                                  hasBgImage
-                                    ? 'border-white/20 bg-[#0B0E17]/70 text-[#F1F5F9]'
-                                    : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-[#293444] dark:bg-[#0B0E17]/70 dark:text-[#CBD5E1]'
-                                }`}
-                              >
-                                <Calendar className="h-3 w-3 text-[#FB923C]" />
-                                {edu.duration}
-                              </span>
-                            )}
-                            {showGrade && (
-                              <span className="rounded-lg border border-[#FB923C]/30 bg-[#FB923C]/10 px-2.5 py-0.5 font-mono text-xs font-medium text-[#EA580C] dark:bg-[#182230]/90 dark:text-[#FB923C]">
-                                {edu.grade}
-                              </span>
-                            )}
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-xs ${
+                                hasBgImage
+                                  ? 'border-white/20 bg-[#0B0E17]/70 text-[#F1F5F9]'
+                                  : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-[#293444] dark:bg-[#0B0E17]/70 dark:text-[#CBD5E1]'
+                              }`}
+                            >
+                              <Calendar className="h-3 w-3 text-[#FB923C]" />
+                              {edu.duration}
+                            </span>
                           </div>
                         )}
                       </div>
