@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Github, Linkedin, Menu, Moon, Sun, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import BrandLogo from './BrandLogo';
 
 const NAV_LINKS = [
   { id: 'home', label: 'Home' },
@@ -55,57 +56,16 @@ export default function Navbar({ theme, toggleTheme }) {
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
-        {/* Left: Distinctive </> Developer Badge + Editorial Name Wordmark */}
+        {/* Left: DT Brand Logo + Name */}
         <a
           href="#home"
           className="group flex shrink-0 items-center gap-2.5 pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C]"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#FB923C]/50 bg-[#1A130F] shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:border-[#FB923C] group-hover:shadow-[0_0_16px_rgba(251,146,60,0.35)]">
-            <svg
-              viewBox="0 0 36 36"
-              fill="none"
-              aria-hidden="true"
-              className="h-5 w-5"
-            >
-              <defs>
-                <linearGradient id="navLogoGrad" x1="4" y1="6" x2="32" y2="30" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#FDBA74" />
-                  <stop offset="50%" stopColor="#FB923C" />
-                  <stop offset="100%" stopColor="#EA580C" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M11 11L4.5 18L11 25"
-                stroke="#FAF4EE"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M25 11L31.5 18L25 25"
-                stroke="#FAF4EE"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M20.5 8.5L15.5 27.5"
-                stroke="url(#navLogoGrad)"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
-
-          <span className="hidden flex-col leading-none sm:flex">
-            <span className="font-display text-sm font-bold tracking-tight text-slate-900 dark:text-[#FAF4EE]">
-              {personal.firstName}{' '}
-              <span className="font-serif font-semibold italic text-[#EA580C] dark:text-[#FB923C]">
-                {personal.lastName}
-              </span>
-            </span>
-            <span className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-slate-500 dark:text-[#9A8B7C]">
-              Dev Portfolio
+          <BrandLogo className="h-9 w-9 shadow-sm" />
+          <span className="hidden font-display text-sm font-bold tracking-tight text-slate-900 dark:text-[#FAF4EE] sm:inline">
+            {personal.firstName}{' '}
+            <span className="font-serif font-semibold italic text-[#EA580C] dark:text-[#FB923C]">
+              {personal.lastName}
             </span>
           </span>
         </a>
@@ -144,7 +104,7 @@ export default function Navbar({ theme, toggleTheme }) {
             aria-hidden="true"
           />
 
-          {/* Right actions: Resume, GitHub, LinkedIn, Theme Toggle */}
+          {/* Right actions: Resume, Theme Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             <a
               href="#resume"
@@ -153,30 +113,6 @@ export default function Navbar({ theme, toggleTheme }) {
               <Download className="h-3.5 w-3.5 text-[#FB923C]" />
               Resume
             </a>
-
-            {personal.social.github && (
-              <a
-                href={personal.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="hidden h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 dark:border-[#293444] dark:bg-[#182230]/60 dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-[#F1F5F9] sm:inline-flex"
-              >
-                <Github className="h-3.5 w-3.5" />
-              </a>
-            )}
-
-            {personal.social.linkedin && (
-              <a
-                href={personal.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="hidden h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 dark:border-[#293444] dark:bg-[#182230]/60 dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-[#F1F5F9] sm:inline-flex"
-              >
-                <Linkedin className="h-3.5 w-3.5" />
-              </a>
-            )}
 
             <button
               type="button"
